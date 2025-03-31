@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Add doctor</h1>
+    <form>
+      <fieldset>
+        <legend>Basic Details</legend>
+        <div>
+          <div>
+            <div class="input">
+              <label for="firstname">Firstname :</label>
+              <input type="text" name="firstname" id="firstname" />
+            </div>
+            <p id="firstnameError" class="validationError"></p>
+          </div>
+          <div>
+            <div>
+              <label for="lastname">Lastname : </label>
+              <input type="text" name="lastname" id="lastname" />
+            </div>
+            <p id="lastError" class="validationError"></p>
+          </div>
+        </div>
+        <div>
+          <div>
+            <div>
+              <label for="email">Email : </label>
+              <input type="text" name="email" id="email" />
+            </div>
+            <p id="emailError" class="validationError"></p>
+          </div>
+          <div>
+            <div>
+              <label for="mobile">Mobile No. : </label>
+              <input type="text" name="mobile" id="mobile" />
+            </div>
+            <p id="mobileError" class="validationError"></p>
+          </div>
+        </div>
+        <div>
+          <div>
+            <div>
+              <label for="gender">Gender : </label>
+              <input id="male" name="gender" type="radio" class="radio" />
+              <label for="male" class="radio-label">Male</label>
+
+              <input id="female" name="gender" type="radio" class="radio" />
+              <label for="female" class="radio-label">Female</label>
+            </div>
+            <p id="genderError" class="validationError"></p>
+          </div>
+          <div>
+            <div>
+              <label for="blood_group">Blood Group :</label>
+              <select name="blood_group" id="blood_group">
+                <option value="A+">A+</option>
+                <option value="B+">B+</option>
+                <option value="AB+">AB+</option>
+                <option value="A-">A-</option>
+                <option value="B-">B-</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <p id="blood_groupError" class="validationError"></p>
+          </div>
+        </div>
+        <div>
+          <div>
+            <div>
+              <label for="dob">Date of Birth : </label>
+              <input type="date" name="dob" id="dob" />
+            </div>
+            <p id="dobError" class="validationError"></p>
+          </div>
+          <div>
+            <div>
+              <label for="password">Password : </label>
+              <input type="password" name="password" id="password" />
+            </div>
+            <p id="passwordError" class="validationError"></p>
+          </div>
+        </div>
+        <div>
+          <label for="profile_pic">Profile Pic : </label>
+          <input
+            type="file"
+            name="profile_pic"
+            id="profile_pic"
+            accept=" image/png, image/jpg, image/jpeg"
+          />
+          <img
+            id="output"
+            style="height: 100px; width: 100px; border-radius: 50%"
+          />
+        </div>
+      </fieldset>
+    </form>
+    <script>
+      document.getElementById("profile_pic").addEventListener("change", () => {
+        let val = document.getElementById("profile_pic").files[0];
+        console.log(val);
+
+        var reader = new FileReader();
+        reader.readAsDataURL(val);
+        reader.onload = function () {
+          var dataURL = reader.result;
+          var output = document.getElementById("output");
+          console.log(dataURL);
+          output.src = dataURL;
+        };
+      });
+    </script>
+  </body>
+</html>

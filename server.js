@@ -21,7 +21,7 @@ app.set("view engine", "ejs");
 // app.set("views","views");
 
 app.get("/",(req,res)=>{
-    res.render("admin/login");
+    res.render("admin/add_doctor");
 })
 app.listen(process.env.PORT, () => {
     console.log(
