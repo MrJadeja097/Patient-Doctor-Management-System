@@ -113,6 +113,34 @@
           />
         </div>
       </fieldset>
+      <fieldset>
+        <legend>doctor details</legend>
+        <div>
+            <div>
+                <label for="department">Department : </label>
+                <input type="text" name="department" id="department">
+            </div>
+            <div>
+                <label for="degree">Degree : </label>
+                <input type="text" name="degree" id="degree">
+            </div>
+        </div>
+        <div>
+            <div>
+                <label for="practicing_from">practicing from : </label>
+                <input type="date" name="practicing_from" id="practicing_from">
+            </div>
+            <div>
+                <label for="joining_date">joining date : </label>
+                <input type="date" name="joining_date" id="joining_date">
+            </div>
+        </div>
+        <div>
+            <label for="description">Description : </label>
+            <input type="text" name="description" id="description">
+        </div>
+      </fieldset>
+      <button id="submit">submit</button>
     </form>
     <script>
       document.getElementById("profile_pic").addEventListener("change", () => {
