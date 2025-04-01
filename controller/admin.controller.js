@@ -4,7 +4,7 @@ const { response } = require("../utils/general_response");
 
 const listDoctors = async (req,res)=>{
     try {
-        const [result] = await sendquery('select * from staff where role_id=2 and is_deleted=0');
+        const [result] = await sendquery('select s.id,s.firstname,s.lastname,s.profile_pic,s.gender,s.email,s.mobile, dd.degree,dd.department from staff as s join doctor_details as dd on s.id=dd.doctor_id  where role_id=2 and is_deleted=0');
         console.log("doctors : ",result);
         return response(res,{success:true,data:result},"doctors fetch successful.",200);
     } catch (error) {

@@ -2,9 +2,15 @@ const express = require('express');
 const app = express();
 const path = require('path')
 const dotenv = require("dotenv")
+const cors = require("cors")
 dotenv.config({
   path: './.env'
 })
+app.use(
+  cors({
+    origin: true,
+  })
+);
 // creating the static paths
 app.set('view engine','ejs'); // setting the view engine
 app.use(express.static(path.join(__dirname, "views"))); 
