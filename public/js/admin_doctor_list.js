@@ -11,26 +11,58 @@ document
 
 // functions to handle opening and closing of the modals
 function closeModal(modalName) {
+  if (modalName === "add-doc-modal") {
+    document.getElementById("add-recep-form").reset();
+  }
+
   document.getElementById(modalName).style.display = "none";
   document.getElementById("main").style.filter = "blur(0px)";
 }
-function showModal(modalName) {
+
+function showModal(modalName, id = null) {
+    if(modalName === 'delete-modal')
+    {
+        // the modal called is modal for deleting the doctor
+        document.getElementById('btn-delete').setAttribute('onclick',`delete_doctor(${id})`)
+    }
+    console.log(modalName)
   document.getElementById("main").style.filter = "blur(10px)";
   document.getElementById(modalName).style.display = "flex";
 }
 
 
-const doctor = {
-    doctor_id : 101,
-    firstname : "Michelle",
-    lastname : "Laurence",
-    profile_pic:'/assets/d1.jpeg',
-    gender : "Female",
-    degree : "MBBS,MD,PHD",
-    department : "Cardiology",
-    email : "michelle@gmail.com",
-    mobile : "95865866658"
+async function delete_doctor(doctor_id)
+{
+    const delete_response = await fetch(`/admin/delete-doctor/${doctor_id}`,{
+        method:"GET"
+    });
+
 }
+
+const doctor = [
+  {
+    doctor_id: 101,
+    firstname: "Michelle",
+    lastname: "Laurence",
+    profile_pic: "/assets/d1.jpeg",
+    gender: "Female",
+    degree: "MBBS,MD,PHD",
+    department: "Cardiology",
+    email: "michelle@gmail.com",
+    mobile: "95865866658",
+  },
+  {
+    doctor_id: 102,
+    firstname: "Michelle",
+    lastname: "Laurence",
+    profile_pic: "/assets/d1.jpeg",
+    gender: "Female",
+    degree: "MBBS,MD,PHD",
+    department: "Cardiology",
+    email: "michelle@gmail.com",
+    mobile: "95865866658",
+  },
+];
 
 // function to create the list of doctors
 async function create_doctor_card(
@@ -76,12 +108,12 @@ async function create_doctor_card(
 
   // ---- Section of buttons starts ----
   const doc_buttons = document.createElement("div"); // main div to hold all the buttons related to doctor crud
-    doc_buttons.setAttribute("class","doc-buttons")
+  doc_buttons.setAttribute("class", "doc-buttons");
 
   // creating the button to view the doctor details
   const btn_view = document.createElement("button");
   btn_view.setAttribute("type", "button");
-  btn_view.setAttribute("onClick", `view_doctor(${doctor.doctor_id})`); // send the doctor modal
+  btn_view.setAttribute("onClick", `view_doctor(${doctor.id})`); // send the doctor modal
   btn_view.setAttribute("class", "btn-doc");
   btn_view.setAttribute("style", "color:white;background-color:#058ca9");
   btn_view.innerHTML = `
@@ -108,7 +140,10 @@ async function create_doctor_card(
   // Delete Button
   const btn_delete = document.createElement("button");
   btn_delete.setAttribute("type", "button");
-  btn_delete.setAttribute("onClick", `delete_doctor(${doctor.doctor_id})`); // send the doctor modal
+  btn_delete.setAttribute(
+    "onClick",
+    `showModal('delete-modal',${doctor.doctor_id})`
+  ); // send the doctor modal
   btn_delete.setAttribute("class", "btn-doc");
   btn_delete.setAttribute("style", "color:white;background-color:#dc3545");
   btn_delete.innerHTML = `
@@ -126,62 +161,214 @@ async function create_doctor_card(
   doctor_container.appendChild(doctor_card);
 }
 
+async function update_doctor(doctor_id) {
+  const update_response = await fetch(`/admin/update_doctor/${doctor_id}`, {
+    method: "GET",
+  });
 
-async function update_doctor(doctor_id)
+  const response_obj = await update_response.json();
+
+  if (response_obj.statuscode == 200) {
+    // data fetched successfully
+    show_update_form(response_obj.data); // sending the data to the udpate form
+  } else if (response_obj.status == 401) {
+    // Error occured
+    showModal("error-400");
+  } else {
+    showModal("error-500");
+  }
+}
+
+async function save_update()
 {
-    const update_response = await fetch(`/admin/update_doctor/${doctor_id}`,{
+    const form_data=new FormData(document.getElementById('doctor-udpate-form'));
+
+    const update_response = await fetch('/admin/updat-doctor',{
+        method:"GET",
+        body:form_data
+    });
+}
+
+document.getElementById("doc-name").addEventListener("keydown", async () => {
+  var name = document.getElementById("doc-name").value; // get the
+  const formData = new FormData();
+  formData.append("doctor_name", `${name}`); // appending the doctor name to the formdata
+  const doctor_list = await fetch("/admin/search-doctor", {
+    method: "GET",
+    body: formData,
+  });
+
+  const response_obj = await doctor_list.json();
+  if (response_obj.statuscode == 200) {
+    // data fetched successfully
+    if (response_obj.data.length > 0) {
+      // there is data present in the object then...
+      response_obj.data.forEach((element) => {
+        create_doctor_card(element); // dynamically creating the doctor card
+      });
+    } else {
+      const null_div = document.createElement("div");
+      null_div.setAttribute(
+        "style",
+        "width:100;display:flex;justify-content:center;align-items:center; font-size:20px; font-weight:600;"
+      );
+      document.getElementById("doc-container").style.display = "block";
+      null_div.innerText = "NO RECORDS FOUND.";
+    }
+  } else if (response_obj.status == 401) {
+    // Error occured
+    alert("Something Went Wrong.");
+  } else {
+    alert("Internal Server Error.");
+  }
+});
+
+async function view_doctor(doctor_id) {
+
+    const response = await fetch(`http://192.168.22.106:3000/admin/doctor-details/${doctor_id}`,{
         method:"GET"
     });
 
-    const response_obj = await update_response.json(); 
+    const doctor_data = await response.json();
+    const doctor = doctor_data.data.data;
+    // console.log("Doctor : ",doctor.);
+    if(response.status == 200)
+    {
+        console.log(doctor);
+        const profilecard = document.getElementById("profile-card");
+        profilecard.innerHTML = "";
+        profilecard.classList.add("profile-card");
+        const doctorcontent = document.createElement("div");
+        doctorcontent.classList.add("doctorcontent");
+        const profileimg = document.createElement("div");
+        profileimg.classList.add("profile-img");
+        const doctorheading = document.createElement("div");
+        const b = document.createElement("b");
+        b.style.color = "#dc3545";
+        b.style.cursor = "pointer";
+        b.addEventListener("click", () => {
+          closeModal("doc-modal");
+        });
+      
+        profileimg.innerHTML = `
+                <img src="/assets/d1.jpeg" alt="">
+          `;
+        doctorheading.innerHTML = `
+            <b style="color: #09333f; text-decoration: underline;">Dr. ${doctor.basic_details[0].firstname} ${doctor.basic_details[0].lastname}</b>
+            <p style="text-align: justify;">${doctor.doctor_details[0].description}</p>
+          `;
+        profileimg.appendChild(doctorheading);
+        b.innerHTML = `X`;
+        doctorcontent.appendChild(profileimg);
+        doctorcontent.appendChild(b);
+        profilecard.appendChild(doctorcontent);
+      
+        const master = document.createElement("div");
+        master.style.display = "flex";
+        const basic = document.createElement("div");
+        basic.classList.add("basic");
+        basic.setAttribute(
+          "style",
+          "border-right: 1px solid lightgray; padding: 0 10px;"
+        );
+        const basiccontent = document.createElement("div");
+        basiccontent.innerHTML = `
+          <span class="key">Gender : </span><span class="value">${doctor.basic_details[0].gender}</span><br>
+          <span class="key">Education : </span><span class="value">${doctor.Contact}</span><br>
+          <span class="key">Email : </span><span class="value">${doctor.basic_details[0].email}</span><br>
+          <span class="key">Address : </span><span class="value">${doctor.basic_details[0].address}</span><br>
+          <span class="key">DOB : </span><span class="value">${doctor.basic_details[0].dob.split('T')[0]}</span><br>
+          <span class="key">BloodGroup : </span><span class="value">${doctor.basic_details[0].blood_group}</span><br>
+        `;
+        basic.appendChild(basiccontent);
+        master.appendChild(basic);
+      
+        const profession = document.createElement("div");
+        profession.classList.add("profession");
+        const professioncontent = document.createElement("div");
+        professioncontent.innerHTML = `
+          <span class="key">Doctor Id : </span><span class="value">${doctor.doctor_details[0].doctor_id}</span><br>
+          <span class="key">Department : </span><span class="value">${doctor.doctor_details[0].department}</span><br>
+          <span class="key">Education : </span><span class="value">${doctor.doctor_details[0].degree}</span><br>
+          <span class="key">Joining Date : </span><span class="value">${doctor.doctor_details[0].joining_date.split('T')[0]}</span><br>
+          <span class="key">Practicing From : </span><span class="value">${doctor.doctor_details[0].practicing_from.split('T')[0]}</span><br>
+          <span class="key">Experience : </span><span class="value">${experience_calculator(doctor.doctor_details[0].practicing_from)}</span><br>
+        `;
+        profession.appendChild(professioncontent);
+        master.appendChild(profession);
+        profilecard.appendChild(master);
+      
+        const docbtns = document.createElement("div");
+        docbtns.classList.add("doc-buttons");
+        docbtns.style.width = "100%";
+        docbtns.style.alignItems = "center";
+        docbtns.innerHTML = `
+      <button class="btn-doc" style="color: #09333f;background-color: #ffc107;">Edit</button>
+      <button class="btn-doc" style="color: white;background-color: #dc3545;"
+      onclick="showModal('delete-modal')">Delete</button>
+          `;
+        profilecard.appendChild(docbtns);
+        showModal("doc-modal");
 
-    if(response_obj.statuscode == 200)
-    {
-        // data fetched successfully
-        show_update_form(response_obj.data); // sending the data to the udpate form
-    }
-    else if(response_obj.status==401)
-    {
-        // Error occured
-        showModal('error-400');
-    }
-    else
-    {
-        showModal('error-500');
     }
 }
 
 
+function experience_calculator(from)
+{
+    const from_date = new Date(from);
+    const today = new Date();
+    const diff_time = parseInt((today - from_date)/1000);
+    // const today_date = [today.getDate(),today.getMonth()+1,today.getFullYear()].join('-')
+    // console.log(today_date); 
+
+    // const today_object=new Date(today_date);
+    // const join = new Date(from.split('T')[0]);
+    // console.log(join,today_object)
+    // const monthDiff = (startDate, endDate) => Math.max(0, (endDate.getFullYear() - startDate.getFullYear()) * 12 - startDate.getMonth() + endDate.getMonth());
+    // monthDiff(join,today_date)
+}
+
+// function reset_add_receptionist()
+// {
+//     document.getElementById('add-recep-form').reset();
+// }
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const doctor_list = await fetch("http://192.168.22.106:3000/admin/list-doctors", {
+    method: "GET",
+  });
+
+  let response_obj = doctor_list;
+  if (response_obj.status == 200) {
+     response_obj = await response_obj.json();
+     console.log(response_obj.data.data)
+    
+    // Data fetched successfully
+    if (response_obj.data.data.length > 0) {
+      document.getElementById("doc-container").style.display = "grid";
+      // There is data present in the object
+      response_obj.data.data.forEach((element) => {
+        create_doctor_card(element);
+      });
+    } else {
+      // There is no data present in the doctor record
+      const null_div = document.createElement("div");
+      null_div.setAttribute(
+        "style",
+        "width:100;display:flex;justify-content:center;align-items:center; font-size:20px; font-weight:600;"
+      );
+      document.getElementById("doc-container").style.display = "block";
+      null_div.innerText = "NO RECORDS FOUND.";
+    }
+  } else if (response_obj.status == 401) {
+    // Error occured
+    alert("eRROR")
 
 
+  } else {
+    console.log(response_obj)
+    alert("Internal Server Error")
+  }
+});
 
-
-
-
-
-
-
-
-
-
-
-
-  // Testing the functins
-  create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);
-create_doctor_card(doctor);

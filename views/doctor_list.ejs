@@ -25,6 +25,9 @@
                     <button class="nav-item btn-add" onclick="showModal('add-receptionist-modal')">+ Add Receptionist
                     </button>
                     <button class="nav-item btn-add" onclick="showModal('add-doc-modal')">+ Add Doctor</button>
+                    <button class="nav-item" onclick="showModal('add-receptionist-modal')">All Receptionist</button>
+                    <button class="nav-item btn-add" onclick="showModal('add-receptionist-modal')">+ Add Receptionist </button>
+                    <button class="nav-item btn-add">+ Add Doctor</button>
                 </div>
             </div>
             <div class="logout">
@@ -36,7 +39,7 @@
             <div class="sec-headers">
                 <h2 style="color:#00b09f;">All Doctors</h2>
                 <div style="display: flex; justify-content: center; align-items: center;">
-                    <input type="text" name="doc-name" id="" class="input-text" placeholder="Search Doctor Name">
+                    <input type="text" name="doc-name" id="doc-name" class="input-text" placeholder="Search Doctor Name">
                 </div>
             </div>
             <hr style="border: 1px solid #2c3863;">
@@ -327,55 +330,15 @@
         </div>
     </div>
     <div class="view-modal" id="doc-modal">
-        <div class="profile-card">
-            <div
-                style="width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid lightgrey;">
-                <div class="profile-img">
-                    <img src="/assets/d1.jpeg" alt="">
-                    <div>
-                        <b style="color: #09333f; text-decoration: underline;">Dr. Michelle Laurence</b>
-                        <p style="text-align: justify;">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                            Quaerat quasi vel laudantium soluta, cumque perferendis. Mollitia nam unde a atque officia
-                            expedita beatae aut quos in obcaecati, delectus tempore. Ipsam.</p>
-                    </div>
-                </div>
-                <b style="color: #dc3545;cursor: pointer;" onclick="closeModal('doc-modal')">X</b>
-            </div>
-            <div style="display: flex;">
-                <div class="basic" style="border-right: 1px solid lightgray; padding: 0 10px;">
-                    <div>
-                        <span class="key">Gender : </span><span class="value">Female</span><br>
-                        <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                        <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                        <span class="key">Address : </span><span class="value">William Street, Downtown, New
-                            York</span><br>
-                        <span class="key">DOB : </span><span class="value">18-12-1986</span><br>
-                        <span class="key">Blood Group : </span><span class="value">AB-</span><br>
-                    </div>
-                </div>
-                <div class="profession" style="padding: 0 10px;">
-                    <div>
-                        <span class="key">Doctor Id : </span><span class="value">101</span><br>
-                        <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                        <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                        <span class="key">Joining Date : </span><span class="value">10-5-2013</span><br>
-                        <span class="key">Practicing From : </span><span class="value">08-07-2008</span><br>
-                        <span class="key">Experience : </span><span class="value">12 Years</span><br>
-                    </div>
-                </div>
-            </div>
-            <div class="doc-buttons" style="width: 100%;">
-                <button class="btn-doc" style="color: #09333f;background-color: #ffc107;">Edit</button>
-                <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                    onclick="showModal('delete-modal')">Delete</button>
-            </div>
+        <div class="profile-card" id="profile-card">
+
         </div>
     </div>
     <div class="view-modal" id="delete-modal">
         <div class="delete-card" style="margin-top: 30vh;">
             <h3 style="color: #09333f;">Delete Doctor Records?</h3>
             <div class="del-btn" style="display: flex; margin-top: 10px;">
-                <button type="button" class="btn-yes">Yes</button>
+                <button type="button" class="btn-yes" id="btn-delete">Yes</button>
                 <button type="button" class="btn-no" onclick="closeModal('delete-modal')">No</button>
             </div>
         </div>
@@ -390,7 +353,7 @@
                 <b style="color: #dc3545; cursor: pointer;" onclick="closeModal('add-receptionist-modal')">X</b>
             </div>
             <hr>
-            <form action="">
+            <form action="" id="add-recep-form">
                 <div class="form-group">
                     <label for="">First Name : </label>
                     <input type="text" name="" id="">
