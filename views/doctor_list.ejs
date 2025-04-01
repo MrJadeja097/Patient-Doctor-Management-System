@@ -21,8 +21,8 @@
                 <hr style="width: 100%; color: #09333f;">
                 <div class="nav-list">
                     <button class="nav-item active">All Doctors</button>
-                    <button class="nav-item">All Receptionist</button>
-                    <button class="nav-item btn-add" onclick="showModal('add-doc-modal')">+ Add Receptionist </button>
+                    <button class="nav-item" onclick="showModal('add-receptionist-modal')">All Receptionist</button>
+                    <button class="nav-item btn-add" onclick="showModal('add-receptionist-modal')">+ Add Receptionist </button>
                     <button class="nav-item btn-add">+ Add Doctor</button>
                 </div>
             </div>
@@ -35,305 +35,40 @@
             <div class="sec-headers">
                 <h2 style="color:#00b09f;">All Doctors</h2>
                 <div style="display: flex; justify-content: center; align-items: center;">
-                    <input type="text" name="doc-name" id="" class="input-text" placeholder="Search Doctor Name">
+                    <input type="text" name="doc-name" id="doc-name" class="input-text" placeholder="Search Doctor Name">
                 </div>
             </div>
             <hr style="border: 1px solid #2c3863;">
             <div class="doc-list" id="doc-container">
-                <!-- <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div>
-                <div class="doctor-card">
-                    <div class="doc-profile">
-                        <img src="/assets/d1.jpeg" alt="">
-                        <h5>Dr. Michelle Laurence</h5>
-                    </div>
-                    <div class="doc-info">
-                        <div class="doc-dets">
-                            <div>
-                                <span class="key">Gender : </span><span class="value">Female</span><br>
-                                <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                                <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                                <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                                <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                            </div>
-                        </div>
-                        <div class="doc-buttons">
-                            <button class="btn-doc" style="color: white; background-color: #058ca9;"
-                                onclick="showModal('doc-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                                    <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
-                                    <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
-                                  </svg></button>
-                            <button class="btn-doc" style="color: #09333f;background-color: #ffc107;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
-                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
-                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
-                              </svg></button>
-                            <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                                onclick="showModal('delete-modal')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                                  </svg></button>
-                        </div>
-                    </div>
-                </div> -->
-
             </div>
 
         </div>
     </div>
     <div class="view-modal" id="doc-modal">
-        <div class="profile-card">
-            <div
-                style="width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid lightgrey;">
-                <div class="profile-img">
-                    <img src="/assets/d1.jpeg" alt="">
-                    <div>
-                        <b style="color: #09333f; text-decoration: underline;">Dr. Michelle Laurence</b>
-                        <p style="text-align: justify;">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                            Quaerat quasi vel laudantium soluta, cumque perferendis. Mollitia nam unde a atque officia
-                            expedita beatae aut quos in obcaecati, delectus tempore. Ipsam.</p>
-                    </div>
-                </div>
-                <b style="color: #dc3545;cursor: pointer;" onclick="closeModal('doc-modal')">X</b>
-            </div>
-            <div style="display: flex;">
-                <div class="basic" style="border-right: 1px solid lightgray; padding: 0 10px;">
-                    <div>
-                        <span class="key">Gender : </span><span class="value">Female</span><br>
-                        <span class="key">Contact : </span><span class="value">9568568585</span><br>
-                        <span class="key">Email : </span><span class="value">michelle@gmail.com</span><br>
-                        <span class="key">Address : </span><span class="value">William Street, Downtown, New
-                            York</span><br>
-                        <span class="key">DOB : </span><span class="value">18-12-1986</span><br>
-                        <span class="key">Blood Group : </span><span class="value">AB-</span><br>
-                    </div>
-                </div>
-                <div class="profession" style="padding: 0 10px;">
-                    <div>
-                        <span class="key">Doctor Id : </span><span class="value">101</span><br>
-                        <span class="key">Department : </span><span class="value">Cardiology</span><br>
-                        <span class="key">Education : </span><span class="value">MBBS, MD, PhD</span><br>
-                        <span class="key">Joining Date : </span><span class="value">10-5-2013</span><br>
-                        <span class="key">Practicing From : </span><span class="value">08-07-2008</span><br>
-                        <span class="key">Experience : </span><span class="value">12 Years</span><br>
-                    </div>
-                </div>
-            </div>
-            <div class="doc-buttons" style="width: 100%;">
-                <button class="btn-doc" style="color: #09333f;background-color: #ffc107;">Edit</button>
-                <button class="btn-doc" style="color: white;background-color: #dc3545;"
-                    onclick="showModal('delete-modal')">Delete</button>
-            </div>
+        <div class="profile-card" id="profile-card">
+
         </div>
     </div>
     <div class="view-modal" id="delete-modal">
         <div class="delete-card" style="margin-top: 30vh;">
             <h3 style="color: #09333f;">Delete Doctor Records?</h3>
             <div class="del-btn" style="display: flex; margin-top: 10px;">
-                <button type="button" class="btn-yes">Yes</button>
+                <button type="button" class="btn-yes" id="btn-delete">Yes</button>
                 <button type="button" class="btn-no" onclick="closeModal('delete-modal')">No</button>
             </div>
         </div>
     </div>
 
-    <div class="view-modal" id="add-doc-modal" >
+    <div class="view-modal" id="add-receptionist-modal" >
         <div class="form-card">
             <div style="display: flex; justify-content: space-between;">
                 <h3 class="title" style="color: #2c3863;">
                     Add Receptionist
                 </h3>
-                <b style="color: #dc3545; cursor: pointer;" onclick="closeModal('add-doc-modal')">X</b>
+                <b style="color: #dc3545; cursor: pointer;" onclick="closeModal('add-receptionist-modal')">X</b>
             </div>
             <hr>
-            <form action="">
+            <form action="" id="add-recep-form">
                 <div class="form-group">
                     <label for="">First Name : </label>
                     <input type="text" name="" id="">
@@ -403,9 +138,6 @@
         </div>
     </div>
 
-    <div class="view-modal" id="error-400">
-         
-    </div>
 
 
     <script src="/js/admin_doctor_list.js"></script>
