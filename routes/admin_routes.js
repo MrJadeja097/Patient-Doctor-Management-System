@@ -9,4 +9,7 @@ adminRoutes.get('/dashboard',(req,res)=>{
 adminRoutes.get('/receptionist',(req,res)=>{
     res.render('receptionist_list')
 })
+adminRoutes.get('/p-dashboard',(req,res)=>{
+    res.render('patient-dashboard');
+});
 module.exports = adminRoutes;
