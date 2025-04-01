@@ -12,5 +12,6 @@ router.post("/add-receptionist",upload,add_receptionist_detail);
 
 router.delete("/delete-receptionist",delete_receptionist);
 
-router.post("edit-receptionist",update_receptionist);
+// router.post("/edit-receptionist",upload,update_receptionist);
+
 module.exports = {router};

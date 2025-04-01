@@ -14,7 +14,7 @@ const add_receptionist_detail = async (req, res) => {
   console.log(filepath);
   try {
     console.log("validation error",req.validationErrors);
-    if(req.validationErrors)
+    if(req.validationErrors) 
     {
       return response(res,{},req.validationErrors,400);
     }

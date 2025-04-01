@@ -77,11 +77,23 @@ function uploadMiddleware(folderName) {
               "any.required": "⚠️ Password is Required!",
               "string.empty": "🚫 Password cannot be empty!",
             }),
-            dob: Joi.string().required(),
-            address: Joi.string().required(),
-            role_id: Joi.string().required(),
-            gender: Joi.string().required(),
-            blood_group: Joi.string().required(),
+            dob: Joi.string().required().messages({
+                "any.required": "🚫 Date of Birth is required!",
+              }),
+            address: joi.string().min(3).alphanum().required().messages({
+                "string.min": "⚠️ Address should have a minimum length of 3 characters!",
+                "string.empty": "⚠️ Address cannot be  empty!",
+                "any.required": "🚫 Address is required!",
+              }),
+            
+            gender: Joi.string().required().messages({
+                "any.required": "⚠️ Gender is Required!"
+            }),
+
+            blood_group: Joi.string().required().messages({
+                "any.required": "⚠️ Blood Group is Required!"
+            }),
+            
           });
 
             console.log("inide joi validation", req.body);
@@ -113,7 +125,15 @@ function uploadMiddleware(folderName) {
                 if(err)
                     {
                         // console.log("file error",err);
-                        return response(res,{},"File is too large",400);
+                        if(req.validationErrors){
+                            console.log('req validator' , req.validationErrors);
+                            
+                            return response(res,{error:req.validationErrors},"data error",400);
+                        }
+                        else{
+
+                            return response(res,{},"File is too large",400);
+                        }
                     }
                     next();
                 
@@ -127,5 +147,4 @@ function uploadMiddleware(folderName) {
   }
   
   module.exports = {uploadMiddleware};
-
 
