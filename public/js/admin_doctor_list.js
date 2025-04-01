@@ -38,7 +38,6 @@ async function delete_doctor(doctor_id)
     });
 
 }
-
 const doctor = [
   {
     doctor_id: 101,
@@ -161,9 +160,11 @@ async function create_doctor_card(
   doctor_container.appendChild(doctor_card);
 }
 
+
+
 async function update_doctor(doctor_id) {
   const update_response = await fetch(`/admin/update_doctor/${doctor_id}`, {
-    method: "GET",
+    method: "GET"
   });
 
   const response_obj = await update_response.json();
@@ -371,4 +372,45 @@ document.addEventListener("DOMContentLoaded", async () => {
     alert("Internal Server Error")
   }
 });
+
+// Testing the functins
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+create_doctor_card(doctor);
+
+
+function addDuration(event) {
+  event.preventDefault();
+  // let newNode = event.target.nextAdjacentElement();
+  let newNode = document.querySelectorAll('.time_slot')[0].cloneNode(true);
+  console.log(newNode);
+
+  let removeButton = document.createElement('button');
+  removeButton.innerText = 'Remove';
+  removeButton.className = 'removeButton';
+  removeButton.addEventListener('click', removeDuration);
+  removeButton.setAttribute("style","padding:5px 10px;color:white;background-color:#dc3545;border:none;border-radius:5px; font-weight:600")
+  newNode.appendChild(removeButton);
+  const hr=document.createElement("hr");
+  newNode.appendChild(hr);
+  document.getElementById('time_slot_container').appendChild(newNode);
+}
+function removeDuration(event) {
+  event.target.parentNode.remove();
+}
 

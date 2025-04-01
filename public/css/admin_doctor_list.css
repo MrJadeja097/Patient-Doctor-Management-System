@@ -354,6 +354,7 @@ hr {
 .form-group input[type='date'],
 select,
 .form-group input[type='password'],
+.form-group input[type='time'],
 .form-group input[type=file], 
 .form-group textarea{
     width: 70%;
