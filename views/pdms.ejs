@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patient Doctor Management System</title>
+        <link rel="stylesheet" href="../main.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+        <link rel="icon" href="/favicon.png" type="image/png">
+    </head>
+    <body class="overflow-x-hidden ">
+
+        <header class="flex justify-between z-1  p-2 items-center font-bold px-20 bg-[#fff] sticky shadow-sm top-0 ">
+            <div class="logo">
+               <img src="/logo.png" alt="" class="w-50 h-20">
+            </div>
+
+            <div class="">
+                <ul class="flex text-[20px]      ">
+                    <a href="#home"><li class="mx-5 hover:underline ">Home</li></a>
+                    <a href="#about"><li class="mx-5 hover:underline">About</li></a>
+                    <a href="#departments"><li class="mx-5 hover:underline">Our Departmets</li></a>
+                    <a href="#doctors"><li class="mx-5 hover:underline">Our Doctors</li></a>
+                </ul>
+            </div>
+
+            <div class="flex items-center ">
+                <div class="p-2">
+                    <button class="mr-4 rounded-lg text-white text-[1.1em] bg-[#0b8fac] hover:bg-[#3eb489] px-[25px] py-2 cursor-pointer ">Log In</button>
+                </div>
+                <div class="bg-[#3eb489] rounded-lg  hover:bg-[#0b8fac] p-2 ">
+                    <button class="px-[25px] text-white  text-[1.1em]  cursor-pointer">Sign Up</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="justify-center text-center bg-none  w-[70vw] m-auto">
+            <!-- <marquee behavior="scroll-smooth" scrollamount="20" direction="right" class="text-[2rem] text-[#3eb489] font-bold">Consult top doctors online for any health concern -->
+        </marquee>
+        </div>
+        <!-- Home Section -->
+        <section class="flex items-center justify-between w-[100vw] h-[100vh] bg-[#f6f7fc] px-35" id="home">
+                <div class="ml-0 w-[45vw] -mt-30 ">
+                    <h1 class="font-bold  mb-15 text-[3em]">Transforming Patient Care with Innovative Management Solutions
+                    </h1>
+                    <div class="mr-20">
+                        <p class='text-[#3eb489] font-bold text-[1.7em]'>Mange appointments,medical records,
+                            and billing in one
+                            secure platform and Designed for healthcare providers
+                            who
+                            prioritize efficency and patient satisfaction. 
+                        </p>
+                    </div>
+
+                </div>
+                <div class="ml-20 -mt-30">
+                    <div class="img rounded-lg shadow-2xl hover:scale-101">
+                        <img class="w-[40vw] h-[50vh] object-cover rounded-3xl "
+                            src="https://media.istockphoto.com/id/1476261444/photo/young-pharmaceutic-seller-explaining-something-to-doctor-in-hospital.jpg?s=612x612&w=0&k=20&c=pEJ7PefqTUcR5hPhB3jLIvAUOzPA6FVPlw391Oxqnrw="
+                            alt="photo" >
+                    </div>
+                </div>
+        </section>
+
+<!-- About Section -->
+
+     
+        <section class="about-section bg-white py-20 h-fit" id="about">
+            <div class="container mx-auto p-10 my-10">
+                <h1 class="font-bold text-5xl mb-8 text-center  text-[#0b8fac]">About  us</h1>
+                <p class="text-lg text-gray-700 text-center mb-6">
+                    Our Patient Management System is designed to streamline healthcare processes, improve patient care, and enhance communication between healthcare providers and patients. We are committed to delivering innovative solutions that empower healthcare professionals and patients alike.
+                </p>
+                <div class="grid grid-cols-1 grid-cols-2 gap-8">
+                    <div class="bg-[#ecf8f4] p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4">Our Mission</h3>
+                        <p class="text-gray-600">
+                            To provide a comprehensive and user-friendly platform that enhances the efficiency of healthcare delivery while ensuring the highest standards of patient care.
+                        </p>
+                    </div>
+                    <div class="bg-[#ecf8f4] p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4">Our Vision</h3>
+                        <p class="text-gray-600">
+                            To revolutionize the healthcare industry by leveraging technology to create a seamless experience for patients and providers, ultimately leading to better health outcomes.
+                        </p>
+                    </div>
+                    <div class="bg-[#ecf8f4] p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4">Core Values</h3>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li>Integrity: We uphold the highest standards of integrity in all our actions.</li>
+                            <li>Innovation: We strive to innovate and improve our services continuously.</li>
+                            <li>Compassion: We care about our patients and their well-being.</li>
+                            <li>Collaboration: We believe in teamwork and collaboration to achieve our goals.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#ecf8f4] p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold mb-4">Key Features</h3>
+                        <ul class="list-disc list-inside text-gray-600">
+                            <li>Patient registration & history</li>
+                            <li>Appointment booking system</li>
+                            <li>Prescription & medical records management</li>
+                            <li>Doctor availability scheduling</li>
+                            <li>Secure billing & insurance claims</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- Our Departments -->
+
+        <section class="w-fit h-fit mt-20 bg-[#f6f7fc] p-10 box-border px-20" id="departments">
+            <div>
+                <h1 class="font-bold text-5xl mb-8 text-center mt-20 text-[#0b8fac]">Our Departments</h1>
+            </div>
+            <div class="flex grid grid-cols-4 grid-rows-2 gap-10 mt-10  m-auto p-20 mr-20 text-left">
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer ">
+                    <div class="p-5">
+                        <div class="">
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=qKPOUJrVBorG&format=png&color=000000" alt="">
+                        </div>
+                        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Cardiology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Diagnosis and treatment of heart and vascular conditions
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=tBwVH3f61ZWb&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Orthopedic</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Treatment of musculoskeletal system issues</p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=123570&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Dentist</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Treatment of conditions affecting the teeth, gums, and mouth.</p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=fLReNDxYR3a1&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Dermatology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Care for skin, hair, and <br> nail conditions
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=4978&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Oncology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Diagnosis and treatment related to cancer
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=vJGaql2rAM21&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Pulmonology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Treatment of lung and respiratory tract disorders
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=JgWgwTX0i6Pa&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Neurologist</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Care for brain, spinal cord, and nervous system disorders
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=RBjGeu4i8d2L&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Pathology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Laboratory analysis of body tissues and fluids
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=ZehXnTPuokNL&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Endocrinology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">Treatment of hormonal and metabolic disorders
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=bc35kscpXJkc&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Psychiatry</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">It is Mental health care and treatment  
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=edih35xscVCr&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Hematology</h5>
+                        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">It is a Treatment related to  blood disorders
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=9cnyuPCR8S5i&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Rheumatology</h5>
+                        <p class="font-normal text-gray-700 dark:text-gray-400">Care for autoimmune and inflammatory diseases
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="mt-3 inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=Kk9m0TkXlUPO&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Gastroenterology</h5>
+                        <p class="font-normal text-gray-700 dark:text-gray-400">Treatment related to digestive system disorders
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=113881&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">ophthalmology</h5>
+                        <p class="font-normal text-gray-700 dark:text-gray-400">Treatement related to Eye care and vision services
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=V6nNP8AGjjcH&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Nephrology</h5>
+                        <p class="font-normal text-gray-700 dark:text-gray-400">treatment for kidney-related conditions
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-[17vw] h-[30vh] bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm text-center mx-20 hover:scale-105 duration-300 ease-in cursor-pointer"">
+                    <div class="p-5 bg-[#ecf8f4] text-center">
+                        <div>
+                            <img class="m-auto" src="https://img.icons8.com/?size=100&id=BOELoM6usUUR&format=png&color=000000" alt="">
+                        </div>
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Otorhinolaryngology</h5>
+                        <p class="font-normal text-gray-700 dark:text-gray-400">Care for ear, nose, and throat conditions
+                        </p>
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#3eb489] rounded-lg hover:bg-[#349873]">
+                                Read more
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+               
+
+            </div>
+         </section> 
+
+<!-- Our Doctors -->
+
+         <section class="doctor-section w-full h-fit pt-20" id="doctors"> 
+            <div>
+                <h1 class="font-bold text-5xl text-center my-10 text-[#0b8fac]">Meet Our Doctors</h1> 
+            </div>
+            <div class="my-10  ">
+          
+            <div class="flex justify-between px-10 py-10 bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm mx-auto w-[76vw] "> 
+                <div class="text-center">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/026/375/249/small/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg" alt="Dr. John Smith" class="w-32 h-32 rounded-full mb-4">
+                    <h3 class="text-[#3eb489] cursor-pointer">View Profile</h3>
+                </div>
+                    <div class="mx-5 leading-6 flex-1">
+                        <h2 class="text-xl font-semibold">Dr. John Smith</h2> 
+                        <p class="text-gray-600">Cardiologist</p> 
+                        <p class="text-gray-500">Expert in heart health and cardiovascular diseases.</p> 
+                        <p class="text-gray-700">₹500 Consultation fee</p>
+                        <p class="text-gray-700">Ratings: 4.3</p>
+                    </div>
+                <div class="text-center">
+                    <div class="bg-[#3eb489] rounded-lg hover:bg-[#349873] p-2 mb-4">
+                        <button class="px-4 py-2 text-white text-lg cursor-pointer">Book Clinic Visit</button>
+                    </div>
+                    <div>
+                        <button class="mr-4 text-[#3eb489] text-lg border-0 my-2">Contact Hospital</button>
+                    </div>
+                </div>
+            </div> 
+            <div class="flex justify-between px-10 py-10 bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm mx-auto w-[76vw] mt-10 "> 
+                <div class="text-center">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/026/375/249/small/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg" alt="Dr. John Smith" class="w-32 h-32 rounded-full mb-4">
+                    <h3 class="text-[#3eb489] cursor-pointer">View Profile</h3>
+                </div>
+                    <div class="mx-5 leading-6 flex-1">
+                        <h2 class="text-xl font-semibold">Dr. John Smith</h2> 
+                        <p class="text-gray-600">Cardiologist</p> 
+                        <p class="text-gray-500">Expert in heart health and cardiovascular diseases.</p> 
+                        <p class="text-gray-700">₹500 Consultation fee</p>
+                        <p class="text-gray-700">Ratings: 4.3</p>
+                    </div>
+                <div class="text-center">
+                    <div class="bg-[#3eb489] rounded-lg hover:bg-[#349873] p-2 mb-4">
+                        <button class="px-4 py-2 text-white text-lg cursor-pointer">Book Clinic Visit</button>
+                    </div>
+                    <div>
+                        <button class="mr-4 text-[#3eb489] text-lg border-0 my-2">Contact Hospital</button>
+                    </div>
+                </div>
+            </div> 
+            <div class="flex justify-between px-10 py-10 bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm mx-auto w-[76vw] mt-10 "> 
+                <div class="text-center">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/026/375/249/small/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg" alt="Dr. John Smith" class="w-32 h-32 rounded-full mb-4">
+                    <h3 class="text-[#3eb489] cursor-pointer">View Profile</h3>
+                </div>
+                    <div class="mx-5 leading-6 flex-1">
+                        <h2 class="text-xl font-semibold">Dr. John Smith</h2> 
+                        <p class="text-gray-600">Cardiologist</p> 
+                        <p class="text-gray-500">Expert in heart health and cardiovascular diseases.</p> 
+                        <p class="text-gray-700">₹500 Consultation fee</p>
+                        <p class="text-gray-700">Ratings: 4.3</p>
+                    </div>
+                <div class="text-center">
+                    <div class="bg-[#3eb489] rounded-lg hover:bg-[#349873] p-2 mb-4">
+                        <button class="px-4 py-2 text-white text-lg cursor-pointer">Book Clinic Visit</button>
+                    </div>
+                    <div>
+                        <button class="mr-4 text-[#3eb489] text-lg border-0 my-2">Contact Hospital</button>
+                    </div>
+                </div>
+            </div> 
+            <div class="flex justify-between px-10 py-10 bg-[#ecf8f4] border border-gray-200 rounded-lg shadow-sm mx-auto w-[76vw] mt-10 "> 
+                <div class="text-center">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/026/375/249/small/ai-generative-portrait-of-confident-male-doctor-in-white-coat-and-stethoscope-standing-with-arms-crossed-and-looking-at-camera-photo.jpg" alt="Dr. John Smith" class="w-32 h-32 rounded-full mb-4">
+                    <h3 class="text-[#3eb489] cursor-pointer">View Profile</h3>
+                </div>
+                    <div class="mx-5 leading-6 flex-1">
+                        <h2 class="text-xl font-semibold">Dr. John Smith</h2> 
+                        <p class="text-gray-600">Cardiologist</p> 
+                        <p class="text-gray-500">Expert in heart health and cardiovascular diseases.</p> 
+                        <p class="text-gray-700">₹500 Consultation fee</p>
+                        <p class="text-gray-700">Ratings: 4.3</p>
+                    </div>
+                <div class="text-center">
+                    <div class="bg-[#3eb489] rounded-lg hover:bg-[#349873] p-2 mb-4">
+                        <button class="px-4 py-2 text-white text-lg cursor-pointer">Book Clinic Visit</button>
+                    </div>
+                    <div>
+                        <button class="mr-4 text-[#3eb489] text-lg border-0 my-2">Contact Hospital</button>
+                    </div>
+                </div>
+            </div> 
+                  
+        </div>
+        </section>
+
+
+       
+       <!-- Footer Section -->
+
+        <footer class="bg-[#14392b] text-white py-10">
+            <div class="container mx-auto px-17">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <div>
+                        <h2 class="text-xl font-bold mb-4">About Us</h2>
+                        <p class="text-gray-200">We are dedicated to providing the best patient management solutions to enhance healthcare delivery and improve patient outcomes.</p>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-bold mb-4">Quick Links</h2>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-200 hover:underline">Home</a></li>
+                            <li><a href="#about" class="text-gray-200 hover:underline">About</a></li>
+                            <li><a href="#departments" class="text-gray-200 hover:underline">Departments</a></li>
+                            <li><a href="#doctors" class="text-gray-200 hover:underline">Doctors</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-bold mb-4">Contact Us</h2>
+                        <p class="text-gray-200">Email: <a href="mailto:info@pms.com" class="hover:underline">info@pdms.com</a></p>
+                        <p class="text-gray-200">Phone: <a href="tel:+1234567890" class="hover:underline">+91 234 567 890</a></p>
+                        <p class="text-gray-200">Address: Science City Rd, Panchamrut Bunglows II, Sola, Ahmedabad, Gujarat 380060
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-10 border-t pt-4 text-center">
+                    <p class="text-gray-200">© 2025 Patient Management System. All rights reserved.</p>
+                    <div class="flex justify-center space-x-4 mt-2 text-2xl">
+                        <a href="#" class=""><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class=""><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
