@@ -1,4 +1,4 @@
-function response(res,data,message,statuscode = 200){
+function response(res,data,message,statuscode){
 
     return res.status(statuscode).json({data:data,message:message})
 

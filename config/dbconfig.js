@@ -1,5 +1,5 @@
 const mysql = require('mysql2/promise')
-require('dotenv').config({path:'../.env'})
+require('dotenv').config()
 
 const con = mysql.createPool({
     host:process.env.DB_HOST,
@@ -7,20 +7,24 @@ const con = mysql.createPool({
     password:process.env.DB_PASSWORD,
     database:process.env.DB_DATABASE
 
-})  
+})
+
+console.log('above sendquery' , process.env.DB_HOST);
 
 async function sendquery(query, values) {
-    console.log(process.env);
+    console.log(process.env.DB_HOST);
     
-    const connection = await con.getConnection();
+
     try {
-        const [result,fields] = await connection.query(query, values);
+        console.log("in try dbconfig");
+        
+        const [result,fields] = await con.query(query, values);
         
         return [result, fields]
     } catch (error) {
+        console.log(error.stack);
+        
         console.error("Error in query.", error)
-    }finally {
-        connection.release();
     }
 }
 
