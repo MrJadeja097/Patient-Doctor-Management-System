@@ -10,7 +10,7 @@ const con = mysql.createPool({
 })  
 
 async function sendquery(query, values) {
-    console.log(process.env);
+    // console.log(process.env);
     
     const connection = await con.getConnection();
     try {
