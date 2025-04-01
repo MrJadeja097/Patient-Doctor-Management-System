@@ -148,3 +148,4 @@ function uploadMiddleware(folderName) {
   
   module.exports = {uploadMiddleware};
 
+// add image_upload

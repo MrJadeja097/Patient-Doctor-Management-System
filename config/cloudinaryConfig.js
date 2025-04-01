@@ -15,3 +15,5 @@ cloudinary.config({
   }
 
 module.exports =cloudinary;
+
+// Cloudinary config

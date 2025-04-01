@@ -149,3 +149,5 @@ const update_receptionist = async (req,res) =>{
 
 
 module.exports = {list_receptionist,add_receptionist_detail,delete_receptionist,update_receptionist};
+
+//add admin_receptioist
