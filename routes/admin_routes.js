@@ -12,4 +12,11 @@ adminRoutes.get('/dashboard',(req,res)=>{
 adminRoutes.route("/list-doctors").get(listDoctors)
 adminRoutes.route("/doctor-details/:id").get(doctorDetails)
 adminRoutes.route("/delete-doctor/:id").get(deleteDoctor)
+
+adminRoutes.get('/receptionist',(req,res)=>{
+    res.render('receptionist_list')
+})
+adminRoutes.get('/p-dashboard',(req,res)=>{
+    res.render('patient-dashboard');
+});
 module.exports = adminRoutes;
