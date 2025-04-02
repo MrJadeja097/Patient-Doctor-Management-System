@@ -41,7 +41,10 @@ const add_receptionist_detail = async (req, res) => {
         '${firstname}', '${lastname}', '${mobile}', '${email}','${address} ', ${role_id},
         '${hashPassword}', '${gender}', '${dob}', '${blood_group}', '${filepath}');`
       );
-
+      mailSender(email,'Registration Acknowledgement','',
+        `<h2>Congratulations ${firstname} ${lastname} !!, <br></h2><p>You are Successfully registered as receptionist in our organisation</p>
+        <p>We are very happy to do work with you and may our relation add increadible values to our organization </p>
+        `);
     return response(res, result,"Receptionist details inserted into database successfully!", 200);
   }
 

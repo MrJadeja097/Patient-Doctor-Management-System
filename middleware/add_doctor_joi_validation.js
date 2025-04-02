@@ -2,6 +2,7 @@ import { response } from "../utils/general_response.js";
 
 const joi = require("joi");
 
+
 const add_doctor_joi_schema = joi.object({
   firstname: joi
     .string()
@@ -39,7 +40,7 @@ const add_doctor_joi_schema = joi.object({
     "any.required": "⚠️ Email is Required!",
     "string.email": "🚫 Email is not Valid!",
   }),
-  mobileNo: joi
+  mobile: joi
     .string()
     .pattern(new RegExp(/^[0-9]{10}$/))
     .messages({
@@ -77,6 +78,37 @@ const add_doctor_joi_schema = joi.object({
       "any.required": "⚠️ Password is Required!",
       "string.empty": "🚫 Password cannot be empty!",
     }),
+
+  gender: joi.string().required().message({
+    "any.required": "🚫 gender is required!",
+  }),
+
+  blood_group: joi.string().required().message({
+    "any.required": "🚫 blood_group is required!",
+  }),
+
+  department: joi.string().required().message({
+    "any.required": "🚫 department is required!",
+  }),
+
+  practicing_from: joi.required().message({
+    "any.required": "🚫 practicing_from is required!",
+  }),
+
+  joining_date: joi.required().message({
+    "any.required": "🚫 joining_date is required!",
+  }),
+  start_time: joi.required().message({
+    "any.required": "🚫 start_time is required!",
+  }),
+  end_time: joi.required().message({
+    "any.required": "🚫 end_time is required!",
+  }),
+
+  duration: joi.required().message({
+    "any.required": "🚫 duration is required!",
+  })
+
 });
 
 export async function add_doctor_validation(req, res, next) {
@@ -91,8 +123,8 @@ export async function add_doctor_validation(req, res, next) {
 
     next();
   } catch (error) {
-    return response (res, {success: false, Error: error.details}, "Validation Error.", 400)
-    // res.status(401).json(resObj({success: false, Err: error.details}, "Validation Error."))
-    // console.log(error.details);
+    // return response (res, {success: false, Error: error.details}, "Validation Error.", 400)
+    return response (res, {}, error.details, 400)
+
   }
 }
