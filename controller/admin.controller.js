@@ -12,7 +12,7 @@ const listDoctors = async (req,res)=>{
         return response(res, {success: false, Error: error}, "server Error.", 500)
     }
 }
-
+ 
 const doctorDetails = async (req,res)=>{
     try {
         const [basic_details] = await sendquery(`select * from staff where id = ${req.params.id} and role_id = 2;`);
